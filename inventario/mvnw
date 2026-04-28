@@ -1,0 +1,48 @@
+#!/bin/sh
+# Maven Wrapper Script (Linux/Mac)
+# ----------------------------------------------------------------------------
+set -e
+
+MAVEN_WRAPPER_JAR=".mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES=".mvn/wrapper/maven-wrapper.properties"
+DOWNLOAD_URL="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar"
+
+# Detectar JAVA_HOME si no está definido
+if [ -z "$JAVA_HOME" ]; then
+  JAVA_HOME_CANDIDATES="
+    /usr/lib/jvm/java-17-openjdk-amd64
+    /usr/lib/jvm/java-17-openjdk
+    /usr/lib/jvm/temurin-17
+    /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+    /opt/homebrew/opt/openjdk@17
+  "
+  for candidate in $JAVA_HOME_CANDIDATES; do
+    if [ -d "$candidate" ]; then
+      JAVA_HOME="$candidate"
+      break
+    fi
+  done
+fi
+
+JAVA_CMD="$JAVA_HOME/bin/java"
+if [ -z "$JAVA_HOME" ]; then
+  JAVA_CMD="java"
+fi
+
+# Descargar el wrapper JAR si no existe
+if [ ! -f "$MAVEN_WRAPPER_JAR" ]; then
+  echo "Descargando Maven Wrapper..."
+  if command -v curl > /dev/null; then
+    curl -fsSL -o "$MAVEN_WRAPPER_JAR" "$DOWNLOAD_URL"
+  elif command -v wget > /dev/null; then
+    wget -q -O "$MAVEN_WRAPPER_JAR" "$DOWNLOAD_URL"
+  else
+    echo "ERROR: No se encontró curl ni wget. Instala Maven manualmente."
+    exit 1
+  fi
+fi
+
+exec "$JAVA_CMD" \
+  -classpath "$MAVEN_WRAPPER_JAR" \
+  "-Dmaven.multiModuleProjectDirectory=$PWD" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"
